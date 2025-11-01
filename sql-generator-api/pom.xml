@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>kuaishou</groupId>
+        <artifactId>sql-generator</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>ea-ai-demo</artifactId>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.kuaishou.infra.boot</groupId>
+            <artifactId>ks-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>kuaishou</groupId>
+            <artifactId>sql-generator-component</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- 更改打包之后的 jar name，去掉 version 信息，便于部署 -->
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <!-- 打包插件，下面的配置非常重要，勿改！ -->
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.kuaishou.sql.SqlGeneratorApplication</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

@@ -1,0 +1,27 @@
+logging:
+  access:
+    enabled: true
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: sql-generator-api
+  mvc:
+    throw-exception-if-no-handler-found: true
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      write_null_map_values: true
+      write_dates_as_timestamps: false
+    deserialization:
+      fail_on_unknown_properties: false
+    parser:
+      allow_single_quotes: true
+
+ksboot:
+  health-check:
+    enabled: true
+    path: "/"
